@@ -371,8 +371,8 @@ namespace GraphicsTemplate::Graphics
         static string lastFPS{};
         string fps = GraphicsTemplateCore::GetFPS()[0];
 
-        if (lastFPS != ""
-            && fps == "")
+        if (!lastFPS.empty()
+            && fps.empty())
         {
             lastFPS = fps;
             vp1_Text_fps->SetText("");
