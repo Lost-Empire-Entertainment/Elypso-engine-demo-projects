@@ -19,77 +19,77 @@
 
 namespace GraphicsTemplate::Graphics
 {
-    using KalaWindow::Core::Input;
-    using KalaGraphics::Graphics::GraphicsContext;
-    using KalaGraphics::Graphics::Shader;
-    using KalaGraphics::Graphics::Camera;
-    using KalaGraphics::Graphics::TextureData;
-    using KalaGraphics::Graphics::Texture;
-    using KalaGraphics::Graphics::Material;
-    using KalaGraphics::Graphics::MeshData;
-    using KalaGraphics::Graphics::Mesh;
+	using KalaWindow::Core::Input;
+	using KalaGraphics::Graphics::GraphicsContext;
+	using KalaGraphics::Graphics::Shader;
+	using KalaGraphics::Graphics::Camera;
+	using KalaGraphics::Graphics::TextureData;
+	using KalaGraphics::Graphics::Texture;
+	using KalaGraphics::Graphics::Material;
+	using KalaGraphics::Graphics::MeshData;
+	using KalaGraphics::Graphics::Mesh;
 
-    using std::string;
-    using std::vector;
-    using std::filesystem::path;
+	using std::string;
+	using std::vector;
+	using std::filesystem::path;
 
-    class LIB_API Render
-    {
-    public:
-        KNODISCARD
-        static bool IsInitialized();
-        static void Initialize();
+	class LIB_API Render
+	{
+	public:
+		KNODISCARD
+		static bool IsInitialized();
+		static void Initialize();
 
-        static void Update();
+		static void Update();
 
-        KNODISCARD
-        static Texture* GetRootTexture();
-        static void SetRootTexture(Texture* newValue);
-        
-        KNODISCARD
-        static Texture* GetFallbackTexture();
-        static void SetFallbackTexture(Texture* newValue);
+		KNODISCARD
+		static Texture* GetRootTexture();
+		static void SetRootTexture(Texture* newValue);
+		
+		KNODISCARD
+		static Texture* GetFallbackTexture();
+		static void SetFallbackTexture(Texture* newValue);
 
-        KNODISCARD
-        static Texture* GetGroundTexture();
-        static void SetGroundTexture(Texture* newValue);
+		KNODISCARD
+		static Texture* GetGroundTexture();
+		static void SetGroundTexture(Texture* newValue);
 
-        static void ToggleVSync(
-            GraphicsContext* gctx,
-            Input* input);
+		static void ToggleVSync(
+			GraphicsContext* gctx,
+			Input* input);
 
-        static void ToggleCamera(Input* input);
+		static void ToggleCamera(Input* input);
 
-        static void MoveCamera(
-            Input* input,
-            Camera* cam,
-            f32 deltaTime);
+		static void MoveCamera(
+			Input* input,
+			Camera* cam,
+			f32 deltaTime);
 
-        static path GetLastImportedMeshPath();
-        static vector<Mesh*> GetLastImportedMeshPointers();
+		static path GetLastImportedMeshPath();
+		static vector<Mesh*> GetLastImportedMeshPointers();
 
-        //Returns error string on failure, runs over time,
-        //currently triggered by space key
-        KNODISCARD
-        static string ImportMeshes(
-            Input* input,
-            Shader* shader);
+		//Returns error string on failure, runs over time,
+		//currently triggered by space key
+		KNODISCARD
+		static string ImportMeshes(
+			Input* input,
+			Shader* shader);
 
-        //Returns error string on failure
-        //runs once, temporarily combined with ImportMeshes
-        KNODISCARD
-        static string ExportMeshes(
-            const path& targetPath,
-            const vector<Mesh*>& meshes);
+		//Returns error string on failure
+		//runs once, temporarily combined with ImportMeshes
+		KNODISCARD
+		static string ExportMeshes(
+			const path& targetPath,
+			const vector<Mesh*>& meshes);
 
-        KNODISCARD
-        static Texture* CreateTexture(
-            Shader* shader,
-            TextureData&& textureData);
+		KNODISCARD
+		static Texture* CreateTexture(
+			Shader* shader,
+			TextureData&& textureData);
 
-        KNODISCARD
-        static Mesh* CreateMesh(
-            Material* mat,
-            MeshData&& meshData);
-    };
+		KNODISCARD
+		static Mesh* CreateMesh(
+			Material* mat,
+			MeshData&& meshData);
+	};
 }
